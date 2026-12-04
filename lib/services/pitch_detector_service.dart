@@ -46,8 +46,9 @@ class PitchData {
     // A4 = 440 Hz referans
     // MIDI note number = 69 + 12 * log2(freq/440)
     final noteNumber = 69 + 12 * (log(pitch / 440.0) / ln2);
-    final octave = ((noteNumber / 12) - 1).floor();
-    final noteIndex = noteNumber.round() % 12;
+    final roundedNoteNumber = noteNumber.round();
+    final octave = ((roundedNoteNumber / 12) - 1);
+    final noteIndex = roundedNoteNumber % 12;
     final note = noteNames[noteIndex];
     
     return '$note$octave';
