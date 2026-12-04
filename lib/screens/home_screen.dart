@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../widgets/progressbar_widget.dart';
 import '../widgets/current_exercise_widget.dart';
@@ -19,23 +20,56 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  static const _requireHold = Duration(seconds: 3);
+  static const _maxPitchGap = Duration(milliseconds: 250);
+
+  Timer? _holdTimer;
+  Timer? _pitchGapTimer;
+
   int currentStepIndex = 0;
   bool isCurrentStepMatched = false;
 
 void handlePitchData(PitchData pitchData) {
+  
   final currentStep = widget.exercise.steps[currentStepIndex];
   final expectedNote = currentStep.expectedNote;
 
-  final  isMatched = pitchData.isPitched &&
+  final  matches = pitchData.isPitched &&
       expectedNote != null &&
       pitchData.noteName == expectedNote;
 
-  if (isCurrentStepMatched != isMatched) {
-    setState(() {
-      isCurrentStepMatched = isMatched;
-    });
+  if(!matches){
+    _resetHold();
+    return;
   }
+
+  _pitchGapTimer?.cancel();
+  _pitchGapTimer = Timer(_maxPitchGap, _resetHold);
+
+  _holdTimer ??= Timer(_requireHold, (){
+    if (!mounted) return;
+    
+    _pitchGapTimer?.cancel();
+    _pitchGapTimer = null;
+    _holdTimer = null;
+
+    setState(() {
+      isCurrentStepMatched = true;
+
+    });
+
+  });
+
 } /////// KURCALANSIN!
+
+void _resetHold(){
+  _holdTimer?.cancel();
+  _holdTimer = null;
+ 
+  _pitchGapTimer?.cancel();
+  _pitchGapTimer = null;
+
+}
   
   void nextStep() {
     final hasNextStep = currentStepIndex < widget.exercise.steps.length-1;
