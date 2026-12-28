@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/exercise_catalog.dart';
 import '../models/exercise_type.dart';
 import '../widgets/exercise_card.dart';
 
