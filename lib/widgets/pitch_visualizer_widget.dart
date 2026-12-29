@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../services/pitch_detector_service.dart';
+import '../models/pitch_data.dart';
 
 class PitchVisualizerWidget extends StatelessWidget {
   final PitchData? pitchData;

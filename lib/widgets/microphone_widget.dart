@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import '../models/pitch_data.dart';
 import '../services/pitch_detector_service.dart';
 import 'pitch_visualizer_widget.dart';
 

@@ -5,7 +5,8 @@ import '../widgets/current_exercise_widget.dart';
 import '../widgets/play_button_widget.dart';
 import '../widgets/microphone_widget.dart';
 import '../models/exercise_type.dart';
-import '../services/pitch_detector_service.dart';
+import '../models/pitch_data.dart';
+
 
 class HomeScreen extends StatefulWidget {
   final Exercise exercise;
