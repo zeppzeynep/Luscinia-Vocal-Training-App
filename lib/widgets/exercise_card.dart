@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/exercise_type.dart';
 import '../screens/home_screen.dart';
 
-class ExerciseCard extends StatefulWidget {
+class ExerciseCard extends StatelessWidget {
   final ExerciseType exerciseType;
 
   const ExerciseCard({
@@ -11,20 +11,13 @@ class ExerciseCard extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<ExerciseCard> createState() => _ExerciseCardState();
-}
-
-class _ExerciseCardState extends State<ExerciseCard> {
-  bool _isExpanded = false;
-
-  @override
   Widget build(BuildContext context) {
     return Card(
       color: Theme.of(context).colorScheme.secondary,
       margin: const EdgeInsets.only(bottom: 16),
       child: ExpansionTile(
         title: Text(
-          widget.exerciseType.title,
+          exerciseType.title,
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
@@ -36,9 +29,9 @@ class _ExerciseCardState extends State<ExerciseCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.exerciseType.description),
+                Text(exerciseType.description),
                 const SizedBox(height: 16),
-                ...widget.exerciseType.exercises.map(
+                ...exerciseType.exercises.map(
                   (exercise) => ListTile(
                     title: Text(exercise.name),
                     subtitle: Text(exercise.description),
@@ -58,11 +51,6 @@ class _ExerciseCardState extends State<ExerciseCard> {
             ),
           ),
         ],
-        onExpansionChanged: (expanded) {
-          setState(() {
-            _isExpanded = expanded;
-          });
-        },
       ),
     );
   }

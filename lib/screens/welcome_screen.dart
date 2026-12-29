@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({Key? key}) : super(key: key);
-
   @override
   Widget build(BuildContext context) {
+  final logoSize = (MediaQuery.sizeOf(context).width * 0.7)
+  .clamp(0.0, 320.0)
+  .toDouble(); // logo size proportional to screen width
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.tertiary,
       body: SafeArea(
@@ -12,21 +14,13 @@ class WelcomeScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Logo Container5
-              Container(
-                width: 400,
-                height: 400,
-                decoration: BoxDecoration(
-                  
-                ),
-                child: Center(
+                 Center(
                   child: Image.asset(
                     'assets/images/logo.png', // Logo dosyasının yolu
-                    width: 400,
-                    height: 400,
+                    width: logoSize,
+                    height: logoSize,
                   ),
                 ),
-              ),
               const SizedBox(height: 32),
               Text(
                 'Luscinia',
