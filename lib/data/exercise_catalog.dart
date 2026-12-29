@@ -30,7 +30,7 @@ final List<ExerciseType> exerciseTypes = [
             ExerciseStep(
               stepNumber: i,
               audioPath: 'assets/audio/vowel/vowel$i.mp3',
-              title: '$i. Adım: $vowelExpectedNotes[i-1]',
+              title: '$i. Adım: ${vowelExpectedNotes[i-1]}',
               description: 'notasını i-e-a-o-u sesleriyle çalışın',
               expectedNote: vowelExpectedNotes[i-1],
             ),
@@ -52,7 +52,7 @@ final List<ExerciseType> exerciseTypes = [
             ExerciseStep(
               stepNumber: i,
               audioPath: 'assets/audio/vocal_dynamics/vd$i.mp3',
-              title: '$i. Adım: $vdExpectedNotes[i-1]',
+              title: '$i. Adım: ${vdExpectedNotes[i-1]}',
               description: 'notasını a sesiyle çalışın',
               expectedNote: vdExpectedNotes[i-1],
             ),
