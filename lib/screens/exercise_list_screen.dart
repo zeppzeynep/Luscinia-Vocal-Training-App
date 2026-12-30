@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../screens/home_screen.dart';
 import '../data/exercise_catalog.dart';
 import '../widgets/exercise_card.dart';
 
@@ -15,7 +16,17 @@ class ExerciseListScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: exerciseTypes
-            .map((type) => ExerciseCard(exerciseType: type))
+            .map((type) => ExerciseCard(
+              exerciseType: type,
+              onExerciseSelected: (exercise) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                  builder: (_) => HomeScreen(exercise: exercise),
+                  )
+                );
+              }
+              ))
             .toList(),
       ),
     );

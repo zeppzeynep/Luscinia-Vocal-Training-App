@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import '../models/exercise_type.dart';
-import '../screens/home_screen.dart';
+
 
 class ExerciseCard extends StatelessWidget {
   final ExerciseType exerciseType;
+  final ValueChanged<Exercise> onExerciseSelected;
 
   const ExerciseCard({
     Key? key,
     required this.exerciseType,
+    required this.onExerciseSelected,
   }) : super(key: key);
 
   @override
@@ -35,16 +37,7 @@ class ExerciseCard extends StatelessWidget {
                   (exercise) => ListTile(
                     title: Text(exercise.name),
                     subtitle: Text(exercise.description),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => HomeScreen(
-                            exercise: exercise,
-                          ),
-                        ),
-                      );
-                    },
+                    onTap: () => onExerciseSelected(exercise),
                   ),
                 ),
               ],
