@@ -12,9 +12,9 @@ class HomeScreen extends StatefulWidget {
   final Exercise exercise;
 
   const HomeScreen({
-    Key? key,
+    super.key,
     required this.exercise,
-  }) : super(key: key);
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -85,10 +85,18 @@ void _resetHold(){
 
   void previousStep() {
     if (currentStepIndex > 0) {
+      _resetHold();  // Reset match status when going back
       setState(() {
         currentStepIndex--;
+        isCurrentStepMatched = false;
       });
     }
+  }
+
+  @override
+  void dispose() {
+    _resetHold();
+    super.dispose();
   }
 
   @override
