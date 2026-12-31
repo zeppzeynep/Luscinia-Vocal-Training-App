@@ -5,10 +5,10 @@ class CurrentExerciseWidget extends StatelessWidget {
   final String description;
 
   const CurrentExerciseWidget({
-    Key? key,
+    super.key,
     required this.title,
     required this.description,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

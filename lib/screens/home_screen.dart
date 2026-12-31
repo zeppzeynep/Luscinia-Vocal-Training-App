@@ -30,7 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int currentStepIndex = 0;
   bool isCurrentStepMatched = false;
 
-void handlePitchData(PitchData pitchData) {
+void _handlePitchData(PitchData pitchData) {
   
   final currentStep = widget.exercise.steps[currentStepIndex];
   final expectedNote = currentStep.expectedNote;
@@ -61,7 +61,7 @@ void handlePitchData(PitchData pitchData) {
 
   });
 
-} /////// KURCALANSIN!
+}
 
 void _resetHold(){
   _holdTimer?.cancel();
@@ -167,7 +167,7 @@ void _resetHold(){
             Expanded(
               flex: 6,
               child: MicrophoneWidget(
-                onPitchData: handlePitchData,
+                onPitchData: _handlePitchData,
               ),
             ),
           ],

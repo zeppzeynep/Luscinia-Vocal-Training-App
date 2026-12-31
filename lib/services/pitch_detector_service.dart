@@ -14,8 +14,6 @@ enum PitchAlgorithm {
   const PitchAlgorithm(this.value);
 }
 
-/// Pitch verisi modeli
-
 
 /// TarsosDSP tabanlı pitch detection servisi
 class PitchDetectorService {

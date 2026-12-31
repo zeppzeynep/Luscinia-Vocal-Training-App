@@ -14,9 +14,15 @@ class ProgressbarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        LinearProgressIndicator(
-          value: currentStep / totalSteps,
-        ),
+        if (totalSteps > 0)
+          LinearProgressIndicator(
+            value: currentStep / totalSteps,
+          )
+        else
+          const LinearProgressIndicator(
+            value: null, // Indeterminate progress
+          ),
+      
         const SizedBox(height: 8),
         Text(
           'Adım $currentStep / $totalSteps',
