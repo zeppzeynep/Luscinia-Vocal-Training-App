@@ -4,7 +4,6 @@ import '../models/pitch_data.dart';
 import '../services/pitch_detector_service.dart';
 import 'pitch_visualizer_widget.dart';
 
-enum MicrophoneMode { recording, analyzing }
 
 class MicrophoneWidget extends StatefulWidget {
   final ValueChanged<PitchData>? onPitchData;
@@ -20,18 +19,11 @@ class MicrophoneWidget extends StatefulWidget {
 
 class _MicrophoneWidgetState extends State<MicrophoneWidget> {
 
-  // recording mode fiels has been removed 
   // Analyzing mode variables
-  
   bool _isAnalyzing = false;
   final PitchDetectorService _pitchService = PitchDetectorService();
   PitchData? _currentPitchData;
-  
-  // current mode variable has been removed. bc we only have analyzing mode now. recording mode rip.
-  @override
-  void initState() {
-    super.initState();
-  }
+
 
   @override
   void dispose() {
